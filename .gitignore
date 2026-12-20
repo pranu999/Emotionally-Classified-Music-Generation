@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data & processed caches (large, external licenses)
+data/raw/
+data/processed/
+data/external/
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.npy
+*.npz
+*.sf2
+
+# Model checkpoints & outputs
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

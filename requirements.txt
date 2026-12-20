@@ -1,0 +1,30 @@
+# Core Scientific & Data
+numpy>=1.26,<3.0
+pandas>=2.1,<3.0
+scipy>=1.11,<2.0
+pyyaml>=6.0
+
+# Audio & DSP
+librosa>=0.10.2
+soundfile>=0.12.1
+
+# Visualization
+matplotlib>=3.8
+
+# Machine Learning (Week 2+)
+scikit-learn>=1.4
+
+# Testing
+pytest>=8.0
+
+# Deep Learning (Install CUDA build on Google Colab as needed)
+# torch>=2.2
+# torchaudio>=2.2
+
+# Symbolic MIDI & Synthesis (Week 3+)
+# pretty_midi>=0.2.10
+# mido>=1.3.2
+# pyfluidsynth>=1.3.3
+
+# Interactive App (Week 4)
+# gradio>=4.0

@@ -1,0 +1,40 @@
+project:
+  name: "Emotionally Classified Music Generation"
+  seed: 42
+
+paths:
+  deam_raw_dir: "data/raw/deam"
+  emopia_raw_dir: "data/raw/emopia"
+  processed_dir: "data/processed"
+  figures_dir: "docs/figures"
+
+audio:
+  sample_rate: 22050       # Nyquist = 11,025 Hz (captures musical fundamentals & core harmonics)
+  mono: true
+  normalize: true
+  peak_target: 0.95        # Leave slight headroom to avoid clipping
+  silence_rms_threshold: 1.0e-5
+  segment_duration_sec: 10.0
+  segment_hop_sec: 5.0
+  # DEAM dynamic annotations start at 15s and end at 45s for the 1,744 excerpts.
+  deam_annotated_start_sec: 15.0
+  deam_annotated_end_sec: 45.0
+
+features:
+  n_fft: 2048              # ~92.9 ms window at 22,050 Hz
+  hop_length: 512          # ~23.2 ms hop between frames
+  win_length: 2048
+  window: "hann"
+  n_mels: 128
+  fmin: 20.0
+  fmax: 11025.0
+  n_mfcc: 20
+  power: 2.0               # Power spectrogram for Mel filterbank
+  top_db: 80.0             # Dynamic range cap for log-Mel dB scaling
+
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  stratify_by: "quadrant"  # Uses static (valence, arousal) relative to train/overall midpoint
+  save_path: "data/processed/deam_splits.csv"
